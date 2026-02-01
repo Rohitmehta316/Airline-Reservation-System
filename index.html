@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkyVoyage Airlines - Book Your Journey</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-plane-departure"></i>
+                <span>SkyVoyage</span>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#" data-page="home" class="nav-link active">Home</a></li>
+                <li><a href="#" data-page="flights" class="nav-link">Flights</a></li>
+                <li><a href="#" data-page="about" class="nav-link">About</a></li>
+                <li><a href="#" data-page="contact" class="nav-link">Contact</a></li>
+                <li><a href="#" data-page="bookings" class="nav-link">My Bookings</a></li>
+
+                <li class="auth-section">
+                    <a href="#" data-page="login" class="nav-link login-btn" id="authBtn">Login</a>
+                    <span class="user-name" id="userName" style="display: none;"></span>
+                    <button class="logout-btn" id="logoutBtn" style="display: none;">Logout</button>
+                </li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Home Page -->
+    <section id="home" class="page active">
+        <!-- Hero Section -->
+        <div class="hero">
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+                <h1 class="hero-title">Fly Beyond Horizons</h1>
+                <p class="hero-subtitle">Experience world-class comfort and service with SkyVoyage Airlines</p>
+                <button class="cta-btn" onclick="scrollToSearch()">Book Your Flight</button>
+            </div>
+        </div>
+
+        <!-- Search Section -->
+        <div class="search-section" id="searchSection">
+            <div class="container">
+                <div class="search-card">
+                    <h2>Find Your Perfect Flight</h2>
+                    <form id="searchForm" class="search-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label><i class="fas fa-plane-departure"></i> From</label>
+                                <select id="fromCity" required>
+                                    <option value="">Select City</option>
+                                    <option value="New York">New York</option>
+                                    <option value="London">London</option>
+                                    <option value="Dubai">Dubai</option>
+                                    <option value="Mumbai">Mumbai</option>
+                                    <option value="Singapore">Singapore</option>
+                                    <option value="Tokyo">Tokyo</option>
+                                    <option value="Paris">Paris</option>
+                                    <option value="Sydney">Sydney</option>
+                                    <option value="Bhopal">Bhopal</option>
+                                    <option value="Raipur">Raipur</option>
+                                    <option value="Chennai">Chennai</option>
+                                       <option value="Delhi">Delhi</option>
+                                       <option value="Kolkata">Kolkata</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label><i class="fas fa-plane-arrival"></i> To</label>
+                                <select id="toCity" required>
+                                    <option value="">Select City</option>
+                                    <option value="New York">New York</option>
+                                    <option value="London">London</option>
+                                    <option value="Dubai">Dubai</option>
+                                    <option value="Mumbai">Mumbai</option>
+                                    <option value="Singapore">Singapore</option>
+                                    <option value="Tokyo">Tokyo</option>
+                                    <option value="Paris">Paris</option>
+                                    <option value="Sydney">Sydney</option>
+                                    <option value="Bhopal">Bhopal</option>
+                                    <option value="Raipur">Raipur</option>
+                                    <option value="Chennai">Chennai</option>
+                                    <option value="Delhi">Delhi</option>
+                                        <option value="Kolkata">Kolkata</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label><i class="fas fa-calendar"></i> Departure Date</label>
+                                <input type="date" id="departDate" required>
+                            </div>
+                            <div class="form-group">
+                                <label><i class="fas fa-users"></i> Passengers</label>
+                                <select id="passengers" required>
+                                    <option value="1">1 Passenger</option>
+                                    <option value="2">2 Passengers</option>
+                                    <option value="3">3 Passengers</option>
+                                    <option value="4">4 Passengers</option>
+                                    <option value="5">5+ Passengers</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button type="submit" class="search-btn">
+                            <i class="fas fa-search"></i> Search Flights
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Features Section -->
+        <div class="features-section">
+            <div class="container">
+                <h2 class="section-title">Why Choose SkyVoyage?</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <i class="fas fa-shield-alt"></i>
+                        <h3>Safe & Secure</h3>
+                        <p>Your safety is our top priority with advanced security measures</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-tags"></i>
+                        <h3>Best Prices</h3>
+                        <p>Competitive fares and exclusive deals for our customers</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-headset"></i>
+                        <h3>24/7 Support</h3>
+                        <p>Round-the-clock customer service for all your needs</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-globe"></i>
+                        <h3>Global Network</h3>
+                        <p>Fly to 200+ destinations across 6 continents</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Flights Page -->
+    <section id="flights" class="page">
+        <div class="page-header">
+            <div class="container">
+                <h1>Available Flights</h1>
+                <p>Select your preferred flight and book instantly</p>
+            </div>
+        </div>
+        <div class="container">
+            <div class="flights-container" id="flightsContainer">
+                <!-- Flight cards will be populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- My Bookings Page -->
+<section id="bookings" class="page">
+    <div class="page-header">
+        <div class="container">
+            <h1>My Booked Flights</h1>
+            <p>Your confirmed flight tickets</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <div id="bookingsContainer" class="flights-container">
+            
+            <!-- Example Booking Card -->
+            <div class="flight-card booked-card">
+                <div class="flight-info">
+                    <h3>SkyVoyage</h3>
+                    <p><strong>Bhopal</strong> → <strong>Raipur</strong></p>
+                    <p>Date: 12 Feb 2026</p>
+                    <p>Time: 09:00 AM - 10:30 AM</p>
+                </div>
+
+                <div class="flight-meta">
+                    <p>Passenger: Rohit Mehta</p>
+                    <p>Class: Economy</p>
+                    <p class="price">₹199</p>
+                    <span class="status confirmed">Confirmed</span>
+                </div>
+            </div>
+
+            <!-- JS yaha aur bookings inject karega -->
+
+        </div>
+    </div>
+</section>
+
+
+    <!-- Booking Page -->
+    <section id="booking" class="page">
+        <div class="page-header">
+            <div class="container">
+                <h1>Complete Your Booking</h1>
+                <p>Fill in your details to confirm your reservation</p>
+            </div>
+        </div>
+        <div class="container">
+            <div class="booking-container">
+                <div class="booking-card">
+                    <div class="flight-summary" id="flightSummary">
+                        <!-- Flight details will be populated -->
+                    </div>
+                    <form id="bookingForm" class="booking-form">
+                        <h3>Passenger Details</h3>
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text" id="passengerName" placeholder="Enter your full name" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Email Address</label>
+                            <input type="email" id="passengerEmail" placeholder="your.email@example.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Phone Number</label>
+                            <input type="tel" id="passengerPhone" placeholder="+1 234 567 8900" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Seat Class</label>
+                            <select id="seatClass" required>
+                                <option value="Economy">Economy - Standard Comfort</option>
+                                <option value="Business">Business - Premium Experience</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="submit-btn">
+                            <i class="fas fa-check-circle"></i> Confirm Booking
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Confirmation Page -->
+    <section id="confirmation" class="page">
+        <div class="container">
+            <div class="confirmation-card">
+                <div class="success-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <h1>Booking Confirmed!</h1>
+                <p class="success-message">Your flight has been successfully booked</p>
+                <div class="booking-details" id="confirmationDetails">
+                    <!-- Booking details will be populated -->
+                </div>
+                <div class="confirmation-actions">
+                    <button class="btn-primary" onclick="navigateTo('home')">Book Another Flight</button>
+                    <button class="btn-secondary" onclick="navigateTo('flights')">View All Flights</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Page -->
+    <section id="about" class="page">
+        <div class="page-header">
+            <div class="container">
+                <h1>About SkyVoyage Airlines</h1>
+                <p>Your trusted partner in air travel since 1995</p>
+            </div>
+        </div>
+        <div class="container">
+            <div class="about-content">
+                <div class="about-section">
+                    <div class="about-image">
+                        <i class="fas fa-plane-departure about-icon"></i>
+                    </div>
+                    <div class="about-text">
+                        <h2>Our Story</h2>
+                        <p>Founded in 1995, SkyVoyage Airlines has grown from a regional carrier to one of the world's most trusted airlines. With a fleet of 250+ modern aircraft, we connect millions of passengers to their destinations safely and comfortably every year.</p>
+                        <p>Our commitment to excellence, innovation, and customer satisfaction has earned us numerous industry awards and the loyalty of travelers worldwide.</p>
+                    </div>
+                </div>
+
+                <div class="mission-vision">
+                    <div class="mv-card">
+                        <i class="fas fa-bullseye"></i>
+                        <h3>Our Mission</h3>
+                        <p>To provide safe, reliable, and comfortable air travel experiences that exceed customer expectations while maintaining the highest standards of service excellence.</p>
+                    </div>
+                    <div class="mv-card">
+                        <i class="fas fa-eye"></i>
+                        <h3>Our Vision</h3>
+                        <p>To be the world's most preferred airline, connecting people and cultures through exceptional service, innovation, and sustainable aviation practices.</p>
+                    </div>
+                </div>
+
+                <div class="stats-section">
+                    <h2>SkyVoyage in Numbers</h2>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <i class="fas fa-plane"></i>
+                            <h3>250+</h3>
+                            <p>Modern Aircraft</p>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <h3>200+</h3>
+                            <p>Destinations</p>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-users"></i>
+                            <h3>50M+</h3>
+                            <p>Annual Passengers</p>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-award"></i>
+                            <h3>50+</h3>
+                            <p>Industry Awards</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Page -->
+    <section id="contact" class="page">
+        <div class="page-header">
+            <div class="container">
+                <h1>Get in Touch</h1>
+                <p>We're here to help with any questions or concerns</p>
+            </div>
+        </div>
+        <div class="container">
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h2>Contact Information</h2>
+                    <div class="info-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h4>Head Office</h4>
+                            <p>D-51, Patel Nagar<br>Bhopal, 462022, M.P.</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <h4>Phone</h4>
+                            <p>+918435088108<br>Available 24/7</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h4>Email</h4>
+                            <p>support@skyvoyage.com<br>info@skyvoyage.com</p>
+                        </div>
+                    </div>
+                    <div class="social-links">
+                        <h4>Follow Us</h4>
+                        <div class="social-icons">
+                            <a href="#"><i class="fab fa-facebook"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                            <a href="#"><i class="fab fa-linkedin"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form-container">
+                    <h2>Send Us a Message</h2>
+                    <form id="contactForm" class="contact-form">
+                        <div class="form-group">
+                            <label>Your Name</label>
+                            <input type="text" id="contactName" placeholder="John Doe" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Your Email</label>
+                            <input type="email" id="contactEmail" placeholder="john@example.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Message</label>
+                            <textarea id="contactMessage" rows="5" placeholder="How can we help you?" required></textarea>
+                        </div>
+                        <button type="submit" class="submit-btn">
+                            <i class="fas fa-paper-plane"></i> Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Login/Signup Page -->
+    <section id="login" class="page">
+        <div class="container">
+            <div class="auth-container">
+                <div class="auth-card">
+                    <div class="auth-header">
+                        <h2 id="authTitle">Welcome Back</h2>
+                        <p id="authSubtitle">Login to access your bookings</p>
+                    </div>
+
+                    <!-- Login Form -->
+                    <form id="loginForm" class="auth-form">
+                        <div class="form-group">
+                            <label>Email Address</label>
+                            <input type="email" id="loginEmail" placeholder="your.email@example.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Password</label>
+                            <input type="password" id="loginPassword" placeholder="Enter your password" required>
+                        </div>
+                        <button type="submit" class="submit-btn">
+                            <i class="fas fa-sign-in-alt"></i> Login
+                        </button>
+                    </form>
+
+                    <!-- Signup Form -->
+                    <form id="signupForm" class="auth-form" style="display: none;">
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text" id="signupName" placeholder="John Doe" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Email Address</label>
+                            <input type="email" id="signupEmail" placeholder="your.email@example.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Password</label>
+                            <input type="password" id="signupPassword" placeholder="Create a password" required>
+                        </div>
+                        <button type="submit" class="submit-btn">
+                            <i class="fas fa-user-plus"></i> Sign Up
+                        </button>
+                    </form>
+
+                    <!-- Google Sign-In -->
+                    <div class="divider">
+                        <span>OR</span>
+                    </div>
+                    <button class="google-btn" id="googleSignIn">
+                        <i class="fab fa-google"></i> Continue with Google
+                    </button>
+
+                    <!-- Toggle between Login/Signup -->
+                    <div class="auth-toggle">
+                        <p id="toggleText">Don't have an account? <a href="#" id="toggleAuth">Sign up</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <i class="fas fa-plane-departure"></i>
+                        <span>SkyVoyage Airlines</span>
+                    </div>
+                    <p>Your trusted partner for safe, comfortable, and memorable journeys across the globe. Fly with confidence, fly with SkyVoyage.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#" data-page="home">Home</a></li>
+                        <li><a href="#" data-page="flights">Flights</a></li>
+                        <li><a href="#" data-page="about">About Us</a></li>
+                        <li><a href="#" data-page="contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Services</h3>
+                    <ul>
+                        <li><a href="#">Flight Booking</a></li>
+                        <li><a href="#">Manage Booking</a></li>
+                        <li><a href="#">Travel Insurance</a></li>
+                        <li><a href="#">Special Assistance</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Connect With Us</h3>
+                    <div class="footer-social">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                    <p class="footer-email">support@skyvoyage.com</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 SkyVoyage Airlines. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
